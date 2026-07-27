@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheSusCompany — ESG Advisory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15211c;
+    --paper:#f2eee2;
+    --moss:#4a6653;
+    --moss-dim:#7c9184;
+    --amber:#b98a4d;
+    --slate:#5c6a63;
+    --line: rgba(21,33,28,0.14);
+    --line-on-ink: rgba(242,238,226,0.16);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Archivo', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+  h1,h2,h3{font-family:'Newsreader', serif; font-weight:500; letter-spacing:-0.01em;}
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  ::selection{background:var(--moss); color:var(--paper);}
+  a:focus-visible, button:focus-visible, .card:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(242,238,226,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:20px 32px;}
+  .logo{
+    font-family:'Newsreader', serif; font-size:1.15rem; font-weight:600;
+    display:flex; align-items:center; gap:10px; letter-spacing:-0.01em;
+  }
+  .logo .mark{
+    width:9px; height:9px; background:var(--moss); display:inline-block; transform:rotate(45deg);
+  }
+  nav ul{list-style:none; display:flex; gap:36px;}
+  nav a{
+    text-decoration:none; font-size:0.88rem; color:var(--slate); font-weight:500;
+    position:relative; padding-bottom:3px;
+  }
+  nav a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--ink);
+    transition:width 0.25s ease;
+  }
+  nav a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--ink); color:var(--paper); padding:9px 18px; font-size:0.85rem;
+    text-decoration:none; font-weight:600; border-radius:2px; transition:background 0.2s ease;
+  }
+  .nav-cta:hover{background:var(--moss);}
+  .nav-cta::after{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink); color:var(--paper);
+    padding:96px 0 72px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--moss-dim); margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--amber);}
+  .hero h1{
+    font-size:clamp(2.2rem, 4vw, 3.4rem); line-height:1.08; color:var(--paper); max-width:14ch;
+  }
+  .hero p.lede{
+    margin-top:22px; font-size:1.06rem; color:rgba(242,238,226,0.72); max-width:44ch; line-height:1.6;
+  }
+  .hero .cta-row{display:flex; gap:16px; margin-top:34px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--paper); color:var(--ink); padding:13px 24px; text-decoration:none;
+    font-weight:600; font-size:0.92rem; border-radius:2px; border:1px solid var(--paper);
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary:hover{background:var(--amber); border-color:var(--amber); color:var(--ink); transform:translateY(-1px);}
+  .btn-ghost{
+    color:var(--paper); padding:13px 22px; text-decoration:none; font-weight:600; font-size:0.92rem;
+    border:1px solid var(--line-on-ink); border-radius:2px; transition:border-color 0.2s ease;
+  }
+  .btn-ghost:hover{border-color:var(--paper);}
+
+  /* Materiality matrix - signature element */
+  .matrix-box{
+    background:rgba(242,238,226,0.03);
+    border:1px solid var(--line-on-ink);
+    border-radius:3px;
+    padding:22px 22px 16px;
+  }
+  .matrix-box .cap{
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--moss-dim); margin-bottom:14px; display:flex; justify-content:space-between;
+  }
+  svg.matrix{width:100%; height:auto; display:block;}
+  .matrix text{font-family:'IBM Plex Mono', monospace;}
+  .node{cursor:default;}
+  .node circle{transition:r 0.2s ease;}
+  .node:hover circle{r:7;}
+  .node text{opacity:0; transition:opacity 0.2s ease;}
+  .node:hover text{opacity:1;}
+
+  /* ---------- STATS BAND ---------- */
+  .stats{
+    border-bottom:1px solid var(--line);
+    background:var(--paper);
+  }
+  .stats .wrap{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    padding:36px 32px;
+  }
+  .stat{padding:0 24px; border-left:1px solid var(--line);}
+  .stat:first-child{border-left:none; padding-left:0;}
+  .stat .num{font-family:'IBM Plex Mono', monospace; font-size:1.7rem; font-weight:500; color:var(--moss);}
+  .stat .label{font-size:0.8rem; color:var(--slate); margin-top:4px;}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:56ch; margin-bottom:56px;}
+  .eyebrow-light{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--moss); margin-bottom:14px;
+  }
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem); color:var(--ink);}
+  .section-head p{margin-top:14px; color:var(--slate); font-size:1rem; line-height:1.65;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .card{
+    background:var(--paper); padding:32px 28px; transition:background 0.25s ease;
+  }
+  .card:hover{background:#eae5d5;}
+  .card .idx{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--amber); margin-bottom:18px;
+  }
+  .card h3{font-size:1.15rem; color:var(--ink); margin-bottom:10px; font-weight:600;}
+  .card p{font-size:0.92rem; color:var(--slate); line-height:1.6;}
+
+  /* ---------- PROCESS (ledger) ---------- */
+  .process{background:var(--ink); color:var(--paper);}
+  .process .section-head h2, .process .eyebrow-light{color:var(--paper);}
+  .process .eyebrow-light{color:var(--moss-dim);}
+  .process .section-head p{color:rgba(242,238,226,0.68);}
+  .ledger{border-top:1px solid var(--line-on-ink);}
+  .ledger-row{
+    display:grid; grid-template-columns:70px 200px 1fr 160px;
+    gap:24px; align-items:center;
+    padding:26px 0; border-bottom:1px solid var(--line-on-ink);
+  }
+  .ledger-row .step-num{font-family:'IBM Plex Mono', monospace; color:var(--amber); font-size:0.95rem;}
+  .ledger-row .step-name{font-family:'Newsreader', serif; font-size:1.15rem;}
+  .ledger-row .step-desc{color:rgba(242,238,226,0.65); font-size:0.92rem; line-height:1.6;}
+  .ledger-row .step-out{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--moss-dim);
+    text-align:right; text-transform:uppercase; letter-spacing:0.06em;
+  }
+
+  /* ---------- FRAMEWORKS (stamps) ---------- */
+  .stamps{display:flex; flex-wrap:wrap; gap:16px;}
+  .stamp{
+    border:1px solid var(--ink); border-radius:50%;
+    width:118px; height:118px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; transform:rotate(-4deg); position:relative;
+  }
+  .stamp:nth-child(even){transform:rotate(3deg);}
+  .stamp:nth-child(3n){transform:rotate(-2deg);}
+  .stamp .stamp-name{font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.85rem; letter-spacing:0.03em;}
+  .stamp .stamp-sub{font-size:0.6rem; color:var(--slate); margin-top:4px; letter-spacing:0.06em; text-transform:uppercase;}
+
+  /* ---------- ABOUT / QUOTE ---------- */
+  .about .wrap{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;}
+  .about blockquote{
+    font-family:'Newsreader', serif; font-style:italic; font-size:1.5rem; line-height:1.5; color:var(--ink);
+    border-left:2px solid var(--moss); padding-left:24px;
+  }
+  .about blockquote cite{
+    display:block; font-family:'Archivo', sans-serif; font-style:normal; font-size:0.85rem;
+    color:var(--slate); margin-top:16px; font-weight:500;
+  }
+  .about .about-copy p{color:var(--slate); font-size:0.98rem; line-height:1.7; margin-bottom:16px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:#eae5d5; border-top:1px solid var(--line);}
+  .contact .wrap{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
+  .contact h2{font-size:clamp(1.8rem,3.4vw,2.6rem); max-width:12ch;}
+  .contact p{color:var(--slate); margin-top:16px; max-width:40ch; line-height:1.65;}
+  form{display:flex; flex-direction:column; gap:14px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  input, textarea, select{
+    background:var(--paper); border:1px solid var(--line); border-radius:2px;
+    padding:13px 14px; font-family:'Archivo', sans-serif; font-size:0.92rem; color:var(--ink);
+    width:100%;
+  }
+  input:focus, textarea:focus, select:focus{outline:none; border-color:var(--moss);}
+  textarea{resize:vertical; min-height:96px;}
+  .submit-btn{
+    background:var(--ink); color:var(--paper); border:none; padding:14px 22px; font-weight:600;
+    font-size:0.92rem; border-radius:2px; cursor:pointer; transition:background 0.2s ease; width:fit-content;
+  }
+  .submit-btn:hover{background:var(--moss);}
+  .form-note{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--slate);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:rgba(242,238,226,0.6); padding:44px 0;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  footer .logo{color:var(--paper);}
+  footer .foot-links{display:flex; gap:28px; list-style:none; font-size:0.82rem;}
+  footer .foot-links a{text-decoration:none; color:rgba(242,238,226,0.6); transition:color 0.2s ease;}
+  footer .foot-links a:hover{color:var(--paper);}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    nav ul{display:none;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .stats .wrap{grid-template-columns:repeat(2,1fr); row-gap:24px;}
+    .stat{border-left:none; padding-left:0; padding-top:0;}
+    .stat:nth-child(odd){border-right:1px solid var(--line);}
+    .services-grid{grid-template-columns:1fr;}
+    .ledger-row{grid-template-columns:44px 1fr; row-gap:6px;}
+    .ledger-row .step-desc, .ledger-row .step-out{grid-column:2; text-align:left;}
+    .about .wrap, .contact .wrap{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="mark"></span>TheSusCompany</div>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#frameworks">Frameworks</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Start an assessment</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>ESG Advisory &amp; Assurance</div>
+      <h1>Sustainability claims that hold up under audit.</h1>
+      <p class="lede">TheSusCompany helps mid-market and enterprise teams turn ESG commitments into disclosures a regulator, a rating agency, or a skeptical investor would sign off on.</p>
+      <div class="cta-row">
+        <a href="#contact" class="btn-primary">Start an assessment</a>
+        <a href="#services" class="btn-ghost">See our services</a>
+      </div>
+    </div>
+    <div class="matrix-box reveal" id="matrixBox">
+      <div class="cap"><span>Materiality matrix — sample output</span><span>2026</span></div>
+      <svg class="matrix" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="10" x2="40" y2="270" stroke="rgba(242,238,226,0.2)" stroke-width="1"/>
+        <line x1="40" y1="270" x2="380" y2="270" stroke="rgba(242,238,226,0.2)" stroke-width="1"/>
+        <text x="10" y="140" fill="rgba(242,238,226,0.45)" font-size="9" transform="rotate(-90 10,140)">STAKEHOLDER IMPACT</text>
+        <text x="180" y="298" fill="rgba(242,238,226,0.45)" font-size="9">BUSINESS IMPACT</text>
+
+        <g class="node"><circle cx="290" cy="70" r="5" fill="#b98a4d"/><text x="298" y="66" fill="#f2eee2" font-size="10">Emissions</text></g>
+        <g class="node"><circle cx="250" cy="130" r="5" fill="#7c9184"/><text x="258" y="126" fill="#f2eee2" font-size="10">Water use</text></g>
+        <g class="node"><circle cx="320" cy="150" r="5" fill="#b98a4d"/><text x="328" y="146" fill="#f2eee2" font-size="10">Labor practices</text></g>
+        <g class="node"><circle cx="150" cy="90" r="5" fill="#7c9184"/><text x="158" y="86" fill="#f2eee2" font-size="10">Data privacy</text></g>
+        <g class="node"><circle cx="200" cy="200" r="5" fill="#7c9184"/><text x="208" y="196" fill="#f2eee2" font-size="10">Board diversity</text></g>
+        <g class="node"><circle cx="110" cy="220" r="5" fill="#7c9184"/><text x="118" y="216" fill="#f2eee2" font-size="10">Community relations</text></g>
+        <g class="node"><circle cx="300" cy="230" r="5" fill="#b98a4d"/><text x="308" y="226" fill="#f2eee2" font-size="10">Supply chain</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="num">118</div><div class="label">Materiality assessments delivered</div></div>
+    <div class="stat"><div class="num">27</div><div class="label">Sectors advised, from logistics to fintech</div></div>
+    <div class="stat"><div class="num">5</div><div class="label">Disclosure frameworks in active use</div></div>
+    <div class="stat"><div class="num">0</div><div class="label">Greenwashing claims filed against clients</div></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow-light">What we do</div>
+      <h2>Advisory built for the disclosure you'll actually have to defend.</h2>
+      <p>Every engagement produces something a third party can verify — not a slide deck. We work across the full ESG lifecycle, from first materiality workshop to third-party assurance.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="card"><div class="idx">SVC · 01</div><h3>Materiality Assessment</h3><p>Stakeholder interviews and sector benchmarking, mapped into a defensible matrix that sets your reporting priorities.</p></div>
+      <div class="card"><div class="idx">SVC · 02</div><h3>Sustainability Reporting</h3><p>GRI, CSRD/ESRS and SASB-aligned reports drafted, fact-checked, and formatted for filing deadlines.</p></div>
+      <div class="card"><div class="idx">SVC · 03</div><h3>Decarbonization Strategy</h3><p>Scope 1–3 baselining and science-based target pathways, with a plan finance can actually budget against.</p></div>
+      <div class="card"><div class="idx">SVC · 04</div><h3>ESG Due Diligence</h3><p>Risk screening for M&amp;A and portfolio reviews — the gaps a buyer's diligence team will find, found first.</p></div>
+      <div class="card"><div class="idx">SVC · 05</div><h3>Governance &amp; Policy</h3><p>Board-level ESG oversight structures, policy drafting, and controls that satisfy auditors, not just checklists.</p></div>
+      <div class="card"><div class="idx">SVC · 06</div><h3>Third-Party Assurance</h3><p>Limited and reasonable assurance engagements, prepping your data trail before the assurance provider arrives.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="approach">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow-light">How an engagement runs</div>
+      <h2>Five stages, in this order, every time.</h2>
+      <p>ESG work fails when steps get skipped — a report drafted before materiality is set, targets published before a baseline exists. We run the sequence in full.</p>
+    </div>
+    <div class="ledger reveal">
+      <div class="ledger-row">
+        <div class="step-num">01</div>
+        <div class="step-name">Assess</div>
+        <div class="step-desc">Baseline your current emissions, policies, and disclosures against where regulation and investors are heading.</div>
+        <div class="step-out">Output: gap report</div>
+      </div>
+      <div class="ledger-row">
+        <div class="step-num">02</div>
+        <div class="step-name">Prioritize</div>
+        <div class="step-desc">Run the materiality workshop and rank issues by business and stakeholder impact.</div>
+        <div class="step-out">Output: materiality matrix</div>
+      </div>
+      <div class="ledger-row">
+        <div class="step-num">03</div>
+        <div class="step-name">Strategize</div>
+        <div class="step-desc">Set targets and a roadmap that finance, operations, and the board all sign off on.</div>
+        <div class="step-out">Output: ESG roadmap</div>
+      </div>
+      <div class="ledger-row">
+        <div class="step-num">04</div>
+        <div class="step-name">Report</div>
+        <div class="step-desc">Draft the disclosure against your chosen framework, with a full evidence trail behind every claim.</div>
+        <div class="step-out">Output: filed report</div>
+      </div>
+      <div class="ledger-row">
+        <div class="step-num">05</div>
+        <div class="step-name">Assure</div>
+        <div class="step-desc">Prepare data and documentation for external assurance, and close out any findings.</div>
+        <div class="step-out">Output: assurance letter</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="frameworks">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow-light">Standards we work in</div>
+      <h2>Fluent in the frameworks regulators and raters actually check.</h2>
+      <p>We don't invent a house methodology and hope it translates. Every deliverable maps directly onto a recognized standard.</p>
+    </div>
+    <div class="stamps reveal">
+      <div class="stamp"><div class="stamp-name">GRI</div><div class="stamp-sub">Global reporting</div></div>
+      <div class="stamp"><div class="stamp-name">SASB</div><div class="stamp-sub">Sector standards</div></div>
+      <div class="stamp"><div class="stamp-name">TCFD</div><div class="stamp-sub">Climate risk</div></div>
+      <div class="stamp"><div class="stamp-name">TNFD</div><div class="stamp-sub">Nature risk</div></div>
+      <div class="stamp"><div class="stamp-name">CSRD</div><div class="stamp-sub">EU disclosure</div></div>
+      <div class="stamp"><div class="stamp-name">ISSB</div><div class="stamp-sub">Global baseline</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <blockquote class="reveal">
+      "The teams that get burned on ESG aren't the ones with weak ambitions — they're the ones who published a number nobody could trace back to a source."
+      <cite>— Founding principle at TheSusCompany</cite>
+    </blockquote>
+    <div class="about-copy reveal">
+      <p>TheSusCompany was built on a simple frustration: too much ESG advisory produces glossy reports that collapse the moment someone asks to see the underlying data.</p>
+      <p>We work differently. Every recommendation is tied to a source, every target to a baseline, every disclosure to a framework you can name. It's slower than a template. It's also the version that survives scrutiny.</p>
+      <p>Our team sits across sustainability science, financial reporting, and regulatory compliance — because ESG only works when all three agree.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Start with an ESG assessment.</h2>
+      <p>Tell us where you are today. We'll come back with a scoped plan — no boilerplate proposal, no generic framework pitch.</p>
+    </div>
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <input type="text" placeholder="Full name" required>
+        <input type="text" placeholder="Company" required>
+      </div>
+      <div class="form-row">
+        <input type="email" placeholder="Work email" required>
+        <select required>
+          <option value="" disabled selected>Company size</option>
+          <option>Under 200 employees</option>
+          <option>200–1,000 employees</option>
+          <option>1,000+ employees</option>
+        </select>
+      </div>
+      <textarea placeholder="What's prompting this — an investor request, a regulatory deadline, a rating you're trying to move?"></textarea>
+      <button type="submit" class="submit-btn" id="submitBtn">Request a scoped plan</button>
+      <div class="form-note">Typical first response within 2 business days.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><span class="mark"></span>TheSusCompany</div>
+    <ul class="foot-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#frameworks">Frameworks</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="font-size:0.78rem;">© 2026 TheSusCompany</div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+  document.getElementById('matrixBox').classList.add('in');
+
+  function handleSubmit(e){
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Request received';
+    btn.style.background = '#4a6653';
+    e.target.querySelectorAll('input, textarea, select').forEach(el=>el.disabled=true);
+  }
+</script>
+
+</body>
+</html>
