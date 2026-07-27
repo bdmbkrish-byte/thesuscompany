@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>the sus company | Architectural ESG Infrastructure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0c;
+            --bg-secondary: #121215;
+            --border-color: #222226;
+            --text-primary: #ffffff;
+            --text-secondary: #8e8e93;
+            --accent: #00ff87;
+            --accent-dim: rgba(0, 255, 135, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 4%;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            text-transform: lowercase;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-btn {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 4%;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin-top: 4rem;
+        }
+
+        .tagline {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            background: var(--accent-dim);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 2rem;
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* Section Layouts */
+        section {
+            padding: 8rem 4%;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            margin-bottom: 5rem;
+        }
+
+        .section-num {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        /* Pillars / Grid Layout */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 11fr);
+            gap: 3rem;
+        }
+
+        .pillar-card {
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+
+        .pillar-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .pillar-desc {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Approach / Split Layout */
+        .split-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .split-left h3 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .split-right p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 600px;
+        }
+
+        .contact-container p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 3rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 968px) {
+            h1 { font-size: 3rem; }
+            .pillars-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .split-row { grid-template-columns: 1fr; gap: 1.5rem; }
+            nav .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav>
+        <div class="logo">the sus<span>.</span>company</div>
+        <ul class="nav-links">
+            <li><a href="#about">Framework</a></li>
+            <li><a href="#services">Capabilities</a></li>
+            <li><a href="#contact">Engagement</a></li>
+        </ul>
+        <a href="#contact" class="nav-btn">Initiate Audit</a>
+    </nav>
+
+    <!-- Hero Framework -->
+    <div class="hero">
+        <div class="hero-content">
+            <span class="tagline">Data-Driven ESG Architecture</span>
+            <h1>De-risk your asset ecosystem. Guarantee compliance.</h1>
+            <p class="hero-desc">We build enterprise-grade ESG frameworks, institutional carbon tracking, and rigid corporate governance models engineered to withstand rigorous regulatory auditing.</p>
+            <div class="cta-group">
+                <a href="#contact" class="btn-primary">Request Consultation</a>
+                <a href="#about" class="btn-secondary">Explore Capabilities</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pillars Section -->
+    <section id="about">
+        <div class="section-header">
+            <span class="section-num">01 / Structural Pillars</span>
+            <h2>Quantifiable Transition Mechanics</h2>
+        </div>
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-title">Environmental Engineering</div>
+                <div class="pillar-desc">Deep-dive structural modeling targeting Scope 1, 2, and 3 emissions. We implement continuous asset monitoring protocols to map, isolate, and systematically reduce carbon footprints across complex supply chains.</div>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-title">Social Infrastructure</div>
+                <div class="pillar-desc">Aligning physical operations with globally recognized social safety metrics. We build rigorous frameworks for verifiable labor integrity, proactive community impact mitigation, and comprehensive health and safety tracking.</div>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-title">Rigid Governance</div>
+                <div class="pillar-desc">Deploying compliance infrastructure designed to withstand intense regulatory cross-examination. This includes deep supply chain transparency audits, modern anti-corruption controls, and institutional-grade board accountability mapping.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach Section -->
+    <section id="services">
+        <div class="section-header">
+            <span class="section-num">02 / Strategic Delivery</span>
+            <h2>Our Operational Model</h2>
+        </div>
+        
+        <div class="split-row">
+            <div class="split-left">
+                <h3>01 \ Initial Diagnostic Audits</h3>
+            </div>
+            <div class="split-right">
+                <p>We systematically dissect your current operations to establish an airtight, unassailable baseline. Every carbon source, resource dependency, and governance vulnerability is completely exposed, mapped, and cataloged.</p>
+            </div>
+        </div>
+
+        <div class="split-row">
+            <div class="split-left">
+                <h3>02 \ Decarbonization Pathways</h3>
+            </div>
+            <div class="split-right">
+                <p>We build customized, realistic engineering roadmaps designed to achieve net-zero targets without sacrificing operational throughput or mechanical output. Every recommendation is backed by real, practical economic ROI modeling.</p>
+            </div>
+        </div>
+
+        <div class="split-row">
+            <div class="split-left">
+                <h3>03 \ Sovereign Assurance & Disclosure</h3>
+            </div>
+            <div class="split-right">
+                <p>We transform your operational updates into completely audit-ready corporate reporting data, structured seamlessly to match standard frameworks like GRI, SASB, and BRSR.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header">
+            <span class="section-num">03 / Engagement Path</span>
+            <h2>Ready to transform your framework?</h2>
+        </div>
+        <div class="contact-container">
+            <p>Let's discuss how we can build an airtight compliance framework for your enterprise operations. Reach out to schedule a technical diagnostic session with our industrial advisors.</p>
+            <a href="mailto:partner@thesus.company" class="btn-primary">Connect with an Advisor</a>
+        </div>
+    </section>
+
+    <!-- Footer Footer -->
+    <footer>
+        <div>&copy; 2026 the sus company. All sovereign rights reserved.</div>
+        <div style="font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase;">Engineered for Transparency</div>
+    </footer>
+
+</body>
+</html>
